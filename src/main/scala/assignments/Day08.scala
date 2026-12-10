@@ -10,7 +10,7 @@ object Day08:
   val boxes: List[Point3] = Input("day08.txt").asList.map(parse)
   val pairDistances: List[(Point3, Point3)] =
     boxes.combinations(2).collect { case List(p1, p2) => (p1, p2) }
-      .toList.sortBy { case (p1, p2) => p1.distance(p2) }
+      .toList.sortBy { case (p1, p2) => p1.distanceSquared(p2) }
 
   case class CircuitState(components: Int, closure: Option[(Point3, Point3)])
   def circuitStates: Iterator[(CircuitState, UnionFind[Point3])] =
